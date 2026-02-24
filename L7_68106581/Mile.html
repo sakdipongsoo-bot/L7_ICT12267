@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Week 7 - SPU IT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Sarabun', sans-serif; padding-top: 30px; padding-bottom: 50px; }
+        
+        /* แถบหัวข้อสีๆ แบบในรูปตัวอย่าง */
+        .lms-header {
+            display: flex; align-items: center; padding: 10px 25px;
+            border-radius: 50px; margin-bottom: 15px; color: white;
+            font-weight: bold; width: fit-content; min-width: 280px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+        .bg-teal { background-color: #17a2b8; }
+        .bg-blue { background-color: #3f51b5; }
+        .lms-header::before { content: "»"; margin-right: 15px; font-size: 1.5rem; }
+
+        /* ส่วนแสดงภาพ GIF */
+        .media-box {
+            background: white; padding: 25px; border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 30px;
+            text-align: center; min-height: 350px;
+        }
+        
+        #gifContainer {
+            width: 250px; height: 250px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: center;
+            border: 2px dashed #ddd; border-radius: 10px; overflow: hidden;
+            background-color: #fafafa; position: relative;
+        }
+
+        #statusText { position: absolute; font-weight: bold; color: #ff0000; display: none; }
+
+        /* ฟอร์มตามแบบอาจารย์ (Chapter 7) */
+        .form-section {
+            background: white; padding: 30px; border-radius: 15px;
+            border-left: 6px solid #3f51b5; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="lms-header bg-teal">แผนการสอน</div>
+    <div class="lms-header bg-blue">เอกสารประกอบการสอน - สัปดาห์ที่ 7</div>
+
+    <div class="media-box">
+        <div id="gifContainer">
+            <img id="myGif" src="https://img1.picmix.com/output/stamp/normal/7/9/7/5/1995797_5d084.gif" width="230">
+            <div id="statusText">PAUSED (หยุดทำงาน)</div>
+        </div>
+        
+        <div class="mt-4">
+            <button class="btn btn-danger btn-lg me-2" onclick="stopEverything()">
+                <i class="fas fa-stop-circle me-2"></i>หยุด (Pause)
+            </button>
+            <button class="btn btn-success btn-lg" onclick="playEverything()">
+                <i class="fas fa-play-circle me-2"></i>ไปต่อ (Play)
+            </button>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h4 class="text-primary mb-4">Assignment - สัปดาห์ที่ 7 (Grid Layout)</h4>
+        <form>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>ชื่อจริง</label>
+                    <input type="text" class="form-control" placeholder="กรอกชื่อ">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>นามสกุล</label>
+                    <input type="text" class="form-control" placeholder="กรอกนามสกุล">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 mb-3">
+                    <label>อีเมลนักศึกษา</label>
+                    <input type="email" class="form-control" placeholder="example@spu.ac.th">
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label>สาขาวิชา</label>
+                <select class="form-select">
+                    <option selected disabled>เลือกสาขา...</option>
+                    <option>เทคโนโลยีสารสนเทศ (IT)</option>
+                    <option>ดิจิทัลมีเดีย (DGM)</option>
+                    <option>วิศวกรรมคอมพิวเตอร์ (CPE)</option>
+                </select>
+            </div>
+
+            <div class="text-end">
+                <button type="reset" class="btn btn-outline-secondary me-2">ล้างข้อมูล</button>
+                <button type="submit" class="btn btn-primary px-5">บันทึกข้อมูล</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function stopEverything() {
+        // เมื่อกดหยุด: ซ่อนรูป GIF และแสดงข้อความ PAUSED แทน
+        document.getElementById("myGif").style.display = "none";
+        document.getElementById("statusText").style.display = "block";
+        document.getElementById("gifContainer").style.backgroundColor = "#ffebee";
+    }
+
+    function playEverything() {
+        // เมื่อกดไปต่อ: แสดงรูป GIF และซ่อนข้อความ
+        document.getElementById("myGif").style.display = "block";
+        document.getElementById("statusText").style.display = "none";
+        document.getElementById("gifContainer").style.backgroundColor = "#fafafa";
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

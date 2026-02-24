@@ -1,0 +1,37 @@
+/* การจัดรูปแบบพื้นฐานของฟอร์ม */
+form.custom-form {
+    width: 80%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* จัดรูปแบบ Label ให้ขึ้นบรรทัดใหม่ */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #333;
+}
+
+/* จัดรูปแบบช่องป้อนข้อมูลให้เต็มพื้นที่ */
+input[type="text"], 
+input[type="email"], 
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    box-sizing: border-box; /* สำคัญเพื่อไม่ให้ padding ดันความกว้าง */
+}
+
+/* เมื่อคลิกที่ช่องกรอก (Focus) */
+input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0,123,255,0.5);
+}
